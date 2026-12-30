@@ -3,37 +3,23 @@ Given a real number between O and 1 (e.g., 0.72) that is passed in as a double, 
 the binary representation. If the number cannot be represented accurately in binary with at most 32
 characters, print 'ERROR.'
 '''
-import math
-
-def for_ints(n):
-    bit_array = [0] * (int(math.log2(n)) + 1)
-    while n > 0:
-        b = int(math.log2(n))
-        bit_array[b] = 1
-        n -= 2**b
-
-    return bit_array
 
 
 def bin_to_str(n):
-    R'''
-    Mine.
-    Author's methods seem better
-    '''
-    n2 = int(n)
-    while n != n2:
-        n *= 10
-        n2 = int(n)
-
-    if n2 > (2 ** 32) - 1:
+    """Return an exact binary fraction in at most 32 characters."""
+    if not 0 < n < 1:
         return 'ERROR.'
 
-    bit_array = for_ints(n2)
-    return '0.' + ''.join(str(i) for i in bit_array)
+    result = '0.'
+    while n:
+        if len(result) == 32:
+            return 'ERROR.'
+        n *= 2
+        bit = int(n)
+        result += str(bit)
+        n -= bit
+    return result
 
 
-def bin_to_str_auth1(n):
-
-
-n = bin_to_str(0.12)
-print(n)
+if __name__ == '__main__':
+    print(bin_to_str(0.12))
